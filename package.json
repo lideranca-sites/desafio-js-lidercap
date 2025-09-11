@@ -14,6 +14,9 @@
     "@nx/js": "20.8.2",
     "@nx/nest": "20.8.2",
     "@nx/next": "20.8.2",
+    "@nx/node": "20.8.2",
+    "@nx/web": "20.8.2",
+    "@nx/webpack": "20.8.2",
     "@swc-node/register": "~1.9.1",
     "@swc/core": "~1.5.7",
     "@swc/helpers": "~0.5.11",
@@ -34,7 +37,8 @@
     "ts-node": "10.9.1",
     "tslib": "^2.3.0",
     "typescript": "~5.7.2",
-    "verdaccio": "^6.0.5"
+    "verdaccio": "^6.0.5",
+    "webpack-cli": "^5.1.4"
   },
   "dependencies": {
     "@nestjs/common": "^10.0.2",
