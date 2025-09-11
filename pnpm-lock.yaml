@@ -138,6 +138,8 @@ importers:
 
   apps/api: {}
 
+  libs/logger: {}
+
   libs/nestjs:
     dependencies:
       tslib:
