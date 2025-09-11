@@ -139,7 +139,7 @@ importers:
         specifier: ^5.1.4
         version: 5.1.4(webpack@5.101.3)
 
-  apps/api: {}
+  apps/node-api: {}
 
   libs/node-logger: {}
 

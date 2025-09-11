@@ -7,7 +7,7 @@
       "path": "./libs/nestjs"
     },
     {
-      "path": "./apps/api"
+      "path": "./apps/node-api"
     },
     {
       "path": "./libs/node-logger"
