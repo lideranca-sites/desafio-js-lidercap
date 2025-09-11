@@ -7,6 +7,7 @@
   "devDependencies": {
     "@nestjs/schematics": "^10.0.1",
     "@nestjs/testing": "^10.0.2",
+    "@nx-go/nx-go": "^3.3.1",
     "@nx/esbuild": "20.8.2",
     "@nx/eslint": "20.8.2",
     "@nx/eslint-plugin": "20.8.2",
