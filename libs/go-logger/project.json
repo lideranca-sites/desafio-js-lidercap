@@ -13,6 +13,12 @@
     },
     "tidy": {
       "executor": "@nx-go/nx-go:tidy"
+    },
+    "version": {
+      "executor": "@jscutlery/semver:version",
+      "options": {
+        "preset": "conventionalcommits"
+      }
     }
   }
 }
