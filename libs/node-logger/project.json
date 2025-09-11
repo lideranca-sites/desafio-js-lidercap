@@ -1,7 +1,7 @@
 {
   "name": "logger",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/logger/src",
+  "sourceRoot": "libs/node-logger/src",
   "projectType": "library",
   "tags": [],
   "targets": {
@@ -9,11 +9,11 @@
       "executor": "@nx/esbuild:esbuild",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "libs/logger/dist",
-        "main": "libs/logger/src/index.ts",
-        "tsConfig": "libs/logger/tsconfig.lib.json",
+        "outputPath": "libs/node-logger/dist",
+        "main": "libs/node-logger/src/index.ts",
+        "tsConfig": "libs/node-logger/tsconfig.lib.json",
         "format": ["esm"],
-        "declarationRootDir": "libs/logger/src"
+        "declarationRootDir": "libs/node-logger/src"
       }
     }
   }

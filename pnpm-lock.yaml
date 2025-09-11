@@ -141,7 +141,7 @@ importers:
 
   apps/api: {}
 
-  libs/logger: {}
+  libs/node-logger: {}
 
   libs/nestjs:
     dependencies:
