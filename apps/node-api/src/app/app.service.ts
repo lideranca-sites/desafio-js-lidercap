@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { LoggerFactory, LoggerConfig } from '@lidercap/logger';
+import { LoggerFactory, LoggerConfig } from '@lidercap/node-logger';
 
 @Injectable()
 export class AppService {

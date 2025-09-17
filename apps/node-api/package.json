@@ -2,7 +2,5 @@
   "name": "@lidercap/api",
   "version": "0.2.0",
   "private": true,
-  "dependencies": {
-    "@lideranca-sites/node-logger": "0.2.0"
-  }
+  "dependencies": {}
 }

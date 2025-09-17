@@ -17,6 +17,11 @@
     "strict": true,
     "target": "es2022",
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+    "baseUrl": ".",
+    "paths": {
+      "@lidercap/node-logger": ["libs/node-logger/src/index.ts"],
+      "@lidercap/nestjs": ["libs/nestjs/src/index.ts"]
+    }
   }
 }

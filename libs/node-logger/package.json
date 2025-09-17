@@ -1,5 +1,5 @@
 {
-  "name": "@lideranca-sites/node-logger",
+  "name": "@lidercap/node-logger",
   "version": "0.2.0",
   "main": "../../dist/libs/node-logger/index.js",
   "module": "../../dist/libs/node-logger/index.js",

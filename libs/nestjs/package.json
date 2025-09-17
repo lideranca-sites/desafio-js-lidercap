@@ -1,5 +1,5 @@
 {
-  "name": "@lideranca-sites/nestjs",
+  "name": "@lidercap/nestjs",
   "version": "0.2.0",
   "main": "../../dist/libs/nestjs/index.js",
   "module": "../../dist/libs/nestjs/index.js",

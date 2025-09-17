@@ -10,11 +10,11 @@
       "outputs": ["{workspaceRoot}/dist/apps/node-api"],
       "options": {
         "command": "webpack-cli build",
-        "args": ["node-env=production"]
+        "args": ["--mode=production"]
       },
       "configurations": {
         "development": {
-          "args": ["node-env=development"]
+          "args": ["--mode=development"]
         }
       }
     },
