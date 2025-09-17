@@ -49,16 +49,57 @@ Pass `--dry-run` to see what would happen without actually releasing the library
 
 ## GitHub Packages
 
-This workspace is configured to publish packages to GitHub Packages. To set up authentication:
+This workspace is configured to publish packages to GitHub Packages. The packages are published automatically when changes are merged to the `master` branch.
 
-1. Copy `.npmrc.example` to `.npmrc`
-2. Set your `GITHUB_TOKEN` environment variable
-3. Run `npx nx release --publish` to publish packages
+### Local Development Setup
 
-The packages will be available at:
-- `@lideranca-sites/go-logger` - Go logging library
-- `@lideranca-sites/node-logger` - Node.js logging library  
-- `@lideranca-sites/nestjs` - NestJS utilities
+For local development, the workspace uses local package references:
+
+1. Copy `.npmrc.example` to `.npmrc` (optional for local development)
+2. Set your `GITHUB_TOKEN` environment variable (only needed for publishing)
+3. Run `npx nx release --publish` to publish packages manually
+
+### Available Packages
+
+The packages are available at:
+- `@lidercap/go-logger` - Go logging library (prototype)
+- `@lidercap/node-logger` - Node.js logging library (prototype)
+- `@lidercap/nestjs` - NestJS utilities (decorators, guards)
+
+### Project Structure
+
+```
+lidercap/
+├── apps/
+│   ├── go-api/          # Go REST API with time and greeting functionality
+│   └── node-api/        # NestJS API with basic endpoints
+├── libs/
+│   ├── go-logger/       # Go logging library (prototype)
+│   ├── node-logger/     # Node.js logging library (prototype)
+│   └── nestjs/          # NestJS utilities
+├── .github/workflows/   # GitHub Actions for automated release
+└── docs/                # Project documentation
+```
+
+### Development Commands
+
+```bash
+# Build all projects
+npx nx run-many -t build
+
+# Run tests
+npx nx run-many -t test
+
+# Run linting
+npx nx run-many -t lint
+
+# Serve applications
+npx nx serve go-api
+npx nx serve node-api
+
+# Release packages
+npx nx release
+```
 
 ## Keep TypeScript project references up to date
 
