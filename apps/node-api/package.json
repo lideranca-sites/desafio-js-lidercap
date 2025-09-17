@@ -3,6 +3,6 @@
   "version": "0.2.0",
   "private": true,
   "dependencies": {
-    "@lidercap/logger": "0.1.0"
+    "@lideranca-sites/node-logger": "0.2.0"
   }
 }

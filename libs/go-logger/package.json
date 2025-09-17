@@ -1,5 +1,5 @@
 {
-  "name": "@lidercap/go-logger",
+  "name": "@lideranca-sites/go-logger",
   "version": "0.2.0",
   "description": "Go logger library",
   "main": "logger.go",

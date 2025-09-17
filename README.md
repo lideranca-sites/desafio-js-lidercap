@@ -45,7 +45,20 @@ npx nx release
 
 Pass `--dry-run` to see what would happen without actually releasing the library.
 
-[Learn more about Nx release &raquo;](hhttps://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+[Learn more about Nx release &raquo;](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+
+## GitHub Packages
+
+This workspace is configured to publish packages to GitHub Packages. To set up authentication:
+
+1. Copy `.npmrc.example` to `.npmrc`
+2. Set your `GITHUB_TOKEN` environment variable
+3. Run `npx nx release --publish` to publish packages
+
+The packages will be available at:
+- `@lideranca-sites/go-logger` - Go logging library
+- `@lideranca-sites/node-logger` - Node.js logging library  
+- `@lideranca-sites/nestjs` - NestJS utilities
 
 ## Keep TypeScript project references up to date
 
