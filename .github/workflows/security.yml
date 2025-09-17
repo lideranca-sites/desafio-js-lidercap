@@ -49,6 +49,12 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Setup Nx Cache
+        uses: actions/cache@v3
+        with:
+          path: .nx/cache
+          key: nx-cache-${{ hashFiles('**/package-lock.json', '**/pnpm-lock.yaml') }}-${{ hashFiles('**/nx.json') }}
+
       - name: Run Security Audit
         run: pnpm audit --audit-level moderate
 

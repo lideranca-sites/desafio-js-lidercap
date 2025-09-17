@@ -45,6 +45,12 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Setup Nx Cache
+        uses: actions/cache@v3
+        with:
+          path: .nx/cache
+          key: nx-cache-${{ hashFiles('**/package-lock.json', '**/pnpm-lock.yaml') }}-${{ hashFiles('**/nx.json') }}
+
       - name: Lint
         run: pnpm dlx nx run-many -t lint
 
@@ -73,6 +79,12 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Setup Nx Cache
+        uses: actions/cache@v3
+        with:
+          path: .nx/cache
+          key: nx-cache-${{ hashFiles('**/package-lock.json', '**/pnpm-lock.yaml') }}-${{ hashFiles('**/nx.json') }}
+
       - name: Build
         run: pnpm dlx nx run-many -t build
 
@@ -100,6 +112,12 @@ jobs:
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Setup Nx Cache
+        uses: actions/cache@v3
+        with:
+          path: .nx/cache
+          key: nx-cache-${{ hashFiles('**/package-lock.json', '**/pnpm-lock.yaml') }}-${{ hashFiles('**/nx.json') }}
 
       - name: Test
         run: pnpm dlx nx run-many -t test
@@ -157,6 +175,12 @@ jobs:
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Setup Nx Cache
+        uses: actions/cache@v3
+        with:
+          path: .nx/cache
+          key: nx-cache-${{ hashFiles('**/package-lock.json', '**/pnpm-lock.yaml') }}-${{ hashFiles('**/nx.json') }}
 
       - name: Nx Affected Check
         run: pnpm dlx nx affected -t lint test build --base=origin/master

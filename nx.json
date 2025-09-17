@@ -18,7 +18,6 @@
       "{workspaceRoot}/go.work"
     ]
   },
-  "nxCloudId": "68c32eec79a764194e9a89fc",
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
