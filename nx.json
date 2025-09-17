@@ -70,7 +70,7 @@
     "@nx-go/nx-go"
   ],
   "release": {
-    "projects": ["libs/nestjs", "libs/node-logger", "apps/node-api"],
+    "projects": ["libs/nestjs", "libs/node-logger", "apps/node-api", "apps/go-api", "libs/go-logger"],
     "version": {
       "preVersionCommand": "pnpm dlx nx run-many -t build",
       "conventionalCommits": {

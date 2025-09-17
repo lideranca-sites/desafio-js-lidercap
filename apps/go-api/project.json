@@ -1,36 +1,61 @@
 {
   "name": "go-api",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "projectType": "application",
   "sourceRoot": "apps/go-api",
+  "projectType": "application",
   "tags": [],
   "targets": {
     "build": {
       "executor": "@nx-go/nx-go:build",
+      "outputs": ["{workspaceRoot}/dist/go-api"],
       "options": {
-        "main": "{projectRoot}/main.go"
-      }
+        "main": "apps/go-api/main.go",
+        "outputPath": "dist/go-api"
+      },
+      "configurations": {},
+      "parallelism": true
     },
     "serve": {
       "executor": "@nx-go/nx-go:serve",
       "options": {
-        "main": "{projectRoot}/main.go"
-      }
+        "main": "apps/go-api/main.go"
+      },
+      "configurations": {},
+      "parallelism": true
     },
     "test": {
-      "executor": "@nx-go/nx-go:test"
+      "executor": "@nx-go/nx-go:test",
+      "configurations": {},
+      "options": {},
+      "parallelism": true,
+      "dependsOn": ["^build"]
     },
     "lint": {
-      "executor": "@nx-go/nx-go:lint"
+      "executor": "@nx-go/nx-go:lint",
+      "configurations": {},
+      "options": {},
+      "parallelism": true
     },
     "tidy": {
-      "executor": "@nx-go/nx-go:tidy"
+      "executor": "@nx-go/nx-go:tidy",
+      "configurations": {},
+      "options": {},
+      "parallelism": true
     },
     "version": {
       "executor": "@jscutlery/semver:version",
       "options": {
         "preset": "conventionalcommits"
-      }
+      },
+      "configurations": {},
+      "parallelism": true
+    },
+    "nx-release-publish": {
+      "executor": "@nx/js:release-publish",
+      "dependsOn": ["^nx-release-publish"],
+      "options": {},
+      "configurations": {},
+      "parallelism": true
     }
   }
 }

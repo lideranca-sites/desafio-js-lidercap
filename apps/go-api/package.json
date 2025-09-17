@@ -1,0 +1,23 @@
+{
+  "name": "@lidercap/go-api",
+  "version": "0.0.1",
+  "description": "Go API application",
+  "main": "main.go",
+  "type": "module",
+  "private": true,
+  "files": [
+    "main.go",
+    "go.mod",
+    "go.sum",
+    "*.go"
+  ],
+  "scripts": {
+    "build": "go build -o dist/go-api main.go",
+    "test": "go test ./...",
+    "lint": "go fmt ./...",
+    "tidy": "go mod tidy"
+  },
+  "keywords": ["go", "api", "server"],
+  "author": "Lidercap Team",
+  "license": "MIT"
+}
