@@ -42,17 +42,17 @@ jobs:
         node-version: 20.x
         cache: "pnpm"
 
-      - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+    - name: Install Dependencies
+      run: pnpm install --frozen-lockfile
 
-      - name: Setup Nx Cache
-        uses: actions/cache@v3
-        with:
-          path: .nx/cache
-          key: nx-cache-${{ hashFiles('**/package-lock.json', '**/pnpm-lock.yaml') }}-${{ hashFiles('**/nx.json') }}
+    - name: Setup Nx Cache
+      uses: actions/cache@v3
+      with:
+        path: .nx/cache
+        key: nx-cache-${{ hashFiles('**/package-lock.json', '**/pnpm-lock.yaml') }}-${{ hashFiles('**/nx.json') }}
 
-      - name: Build Projects
-        run: pnpm dlx nx run-many -t build
+    - name: Build Projects
+      run: pnpm dlx nx run-many -t build
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v3

@@ -155,6 +155,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Check PR Size
+        id: pr-size
         run: |
           additions="${{ github.event.pull_request.additions }}"
           deletions="${{ github.event.pull_request.deletions }}"
@@ -163,21 +164,29 @@ jobs:
           echo "Additions: $additions"
           echo "Deletions: $deletions"
           echo "Total changes: $total_changes"
+          echo "total_changes=$total_changes" >> $GITHUB_OUTPUT
           
           # Warning for large PRs (>1000 changes)
           if [[ $total_changes -gt 1000 ]]; then
             echo "warning: PR muito grande ($total_changes mudanças). Considere dividir em PRs menores."
+            echo "is_large=true" >> $GITHUB_OUTPUT
+          else
+            echo "is_large=false" >> $GITHUB_OUTPUT
           fi
 
       - name: Create Comment on PR - Large PR
-        if: env.total_changes > 1000
+        if: steps.pr-size.outputs.is_large == 'true'
         uses: actions/github-script@v6
         with:
           script: |
+            const additions = ${{ github.event.pull_request.additions }};
+            const deletions = ${{ github.event.pull_request.deletions }};
+            const totalChanges = additions + deletions;
+            
             const body = `
             ## ⚠️ PR Muito Grande
 
-            Este PR contém **${{ github.event.pull_request.additions + github.event.pull_request.deletions }}** mudanças.
+            Este PR contém **${totalChanges}** mudanças.
 
             Para facilitar a revisão, considere dividir este PR em PRs menores e mais focados.
 
