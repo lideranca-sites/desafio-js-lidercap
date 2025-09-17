@@ -9,7 +9,7 @@
       "executor": "@nx/js:tsc",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/nestjs",
+        "outputPath": "dist/libs/nestjs",
         "tsConfig": "libs/nestjs/tsconfig.lib.json",
         "packageJson": "libs/nestjs/package.json",
         "main": "libs/nestjs/src/index.ts",

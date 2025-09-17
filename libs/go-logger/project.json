@@ -7,10 +7,10 @@
   "targets": {
     "build": {
       "executor": "@nx-go/nx-go:build",
-      "outputs": ["{workspaceRoot}/dist/go-logger"],
+      "outputs": ["{workspaceRoot}/dist/libs/go-logger"],
       "options": {
-        "main": "libs/go-logger/libs",
-        "outputPath": "dist/go-logger"
+        "main": "libs/go-logger",
+        "outputPath": "dist/libs/go-logger"
       },
       "configurations": {},
       "parallelism": true

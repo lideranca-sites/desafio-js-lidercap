@@ -7,10 +7,10 @@
   "targets": {
     "build": {
       "executor": "@nx-go/nx-go:build",
-      "outputs": ["{workspaceRoot}/dist/go-api"],
+      "outputs": ["{workspaceRoot}/dist/apps/go-api"],
       "options": {
         "main": "apps/go-api",
-        "outputPath": "dist/go-api"
+        "outputPath": "dist/apps/go-api"
       },
       "configurations": {},
       "parallelism": true

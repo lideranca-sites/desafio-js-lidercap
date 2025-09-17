@@ -3,8 +3,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "rootDir": "src",
-    "outDir": "../../dist/node-logger",
-    "tsBuildInfoFile": "../../dist/node-logger/tsconfig.lib.tsbuildinfo",
+    "outDir": "../../dist/libs/node-logger",
+    "tsBuildInfoFile": "../../dist/libs/node-logger/tsconfig.lib.tsbuildinfo",
     "emitDeclarationOnly": true,
     "forceConsistentCasingInFileNames": true,
     "types": ["node"]
