@@ -70,8 +70,31 @@
     "@nx-go/nx-go"
   ],
   "release": {
+    "projects": ["libs/*", "apps/*"],
     "version": {
-      "preVersionCommand": "pnpm dlx nx run-many -t build"
+      "preVersionCommand": "pnpm dlx nx run-many -t build",
+      "conventionalCommits": {
+        "preset": "conventionalcommits"
+      },
+      "generatorOptions": {
+        "currentVersionResolver": "git-tag",
+        "specifierSource": "conventional-commits"
+      }
+    },
+    "changelog": {
+      "workspaceChangelog": {
+        "createRelease": "github",
+        "entryWhenNoChanges": "This was a version bump only, there were no code changes.",
+        "file": "{projectRoot}/CHANGELOG.md"
+      },
+      "projectChangelogs": {
+        "createRelease": "github",
+        "entryWhenNoChanges": "This was a version bump only, there were no code changes.",
+        "file": "{projectRoot}/CHANGELOG.md"
+      }
+    },
+    "publish": {
+      "registry": "http://localhost:4873"
     }
   },
   "targetDefaults": {
