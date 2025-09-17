@@ -3,7 +3,7 @@
  */
 
 export function CustomDecorator() {
-  return function (target: any, propertyKey: string, descriptor: PropertyDescriptor) {
+  return function (target: unknown, propertyKey: string) {
     // Custom decorator implementation
     console.log('Custom decorator applied to:', propertyKey);
   };

@@ -2,20 +2,20 @@
   "name": "@lidercap/logger",
   "version": "0.1.0",
   "type": "module",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "../../dist/node-logger/index.js",
+  "module": "../../dist/node-logger/index.js",
+  "types": "../../dist/node-logger/index.d.ts",
   "exports": {
     "./package.json": "./package.json",
     ".": {
       "development": "./src/index.ts",
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.js"
+      "types": "../../dist/node-logger/index.d.ts",
+      "import": "../../dist/node-logger/index.js",
+      "default": "../../dist/node-logger/index.js"
     }
   },
   "files": [
-    "dist",
+    "../../dist/node-logger",
     "!**/*.tsbuildinfo"
   ],
   "dependencies": {}

@@ -70,7 +70,7 @@
     "@nx-go/nx-go"
   ],
   "release": {
-    "projects": ["libs/*", "apps/*"],
+    "projects": ["libs/nestjs", "libs/node-logger", "apps/node-api"],
     "version": {
       "preVersionCommand": "pnpm dlx nx run-many -t build",
       "conventionalCommits": {
@@ -78,6 +78,7 @@
       },
       "generatorOptions": {
         "currentVersionResolver": "git-tag",
+        "fallbackCurrentVersionResolver": "disk",
         "specifierSource": "conventional-commits"
       }
     },
@@ -85,7 +86,7 @@
       "workspaceChangelog": {
         "createRelease": "github",
         "entryWhenNoChanges": "This was a version bump only, there were no code changes.",
-        "file": "{projectRoot}/CHANGELOG.md"
+        "file": "CHANGELOG.md"
       },
       "projectChangelogs": {
         "createRelease": "github",

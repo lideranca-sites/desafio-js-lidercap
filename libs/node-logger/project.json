@@ -9,7 +9,7 @@
       "executor": "@nx/esbuild:esbuild",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "libs/node-logger/dist",
+        "outputPath": "dist/node-logger",
         "main": "libs/node-logger/src/index.ts",
         "tsConfig": "libs/node-logger/tsconfig.lib.json",
         "format": ["esm"],

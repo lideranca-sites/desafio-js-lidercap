@@ -1,23 +1,25 @@
 {
   "name": "@lidercap/nestjs",
   "version": "0.1.0",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "../../dist/nestjs/index.js",
+  "module": "../../dist/nestjs/index.js",
+  "types": "../../dist/nestjs/index.d.ts",
   "exports": {
     "./package.json": "./package.json",
     ".": {
       "development": "./src/index.ts",
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.js"
+      "types": "../../dist/nestjs/index.d.ts",
+      "import": "../../dist/nestjs/index.js",
+      "default": "../../dist/nestjs/index.js"
     }
   },
   "files": [
-    "dist",
+    "../../dist/nestjs",
     "!**/*.tsbuildinfo"
   ],
   "dependencies": {
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "@nestjs/common": "^10.0.2",
+    "@nestjs/testing": "^10.0.2"
   }
 }
