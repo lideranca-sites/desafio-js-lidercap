@@ -1,2 +1,2 @@
-export * from './lib/logger.js';
-export * from './lib/logger-config.js';
+export * from './lib/logger';
+export * from './lib/logger-config';

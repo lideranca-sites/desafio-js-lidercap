@@ -1,4 +1,4 @@
-import { LoggerConfig, defaultLoggerConfig } from './logger-config.js';
+import { LoggerConfig, defaultLoggerConfig } from './logger-config';
 
 /**
  * Logger factory for creating configured loggers

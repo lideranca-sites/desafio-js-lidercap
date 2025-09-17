@@ -1,7 +1,6 @@
 {
   "name": "@lidercap/logger",
   "version": "0.2.0",
-  "type": "module",
   "main": "../../dist/libs/node-logger/index.js",
   "module": "../../dist/libs/node-logger/index.js",
   "types": "../../dist/libs/node-logger/index.d.ts",
