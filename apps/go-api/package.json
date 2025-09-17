@@ -1,6 +1,6 @@
 {
   "name": "@lidercap/go-api",
-  "version": "0.0.1",
+  "version": "0.2.0",
   "description": "Go API application",
   "main": "main.go",
   "type": "module",
@@ -17,7 +17,11 @@
     "lint": "go fmt ./...",
     "tidy": "go mod tidy"
   },
-  "keywords": ["go", "api", "server"],
+  "keywords": [
+    "go",
+    "api",
+    "server"
+  ],
   "author": "Lidercap Team",
   "license": "MIT"
 }

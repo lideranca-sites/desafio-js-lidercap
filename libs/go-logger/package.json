@@ -1,6 +1,6 @@
 {
   "name": "@lidercap/go-logger",
-  "version": "0.0.1",
+  "version": "0.2.0",
   "description": "Go logger library",
   "main": "logger.go",
   "type": "module",
@@ -15,7 +15,11 @@
     "lint": "go fmt ./...",
     "tidy": "go mod tidy"
   },
-  "keywords": ["go", "logger", "library"],
+  "keywords": [
+    "go",
+    "logger",
+    "library"
+  ],
   "author": "Lidercap Team",
   "license": "MIT"
 }

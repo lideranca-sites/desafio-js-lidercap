@@ -1,6 +1,6 @@
 {
   "name": "@lidercap/nestjs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "main": "../../dist/nestjs/index.js",
   "module": "../../dist/nestjs/index.js",
   "types": "../../dist/nestjs/index.d.ts",
