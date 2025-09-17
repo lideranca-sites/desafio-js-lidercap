@@ -1,4 +1,4 @@
-package libsgologger
+package libsgo
 
 import (
 	"fmt"

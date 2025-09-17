@@ -9,7 +9,7 @@
       "executor": "@nx-go/nx-go:build",
       "outputs": ["{workspaceRoot}/dist/go-api"],
       "options": {
-        "main": "apps/go-api/main.go",
+        "main": "apps/go-api",
         "outputPath": "dist/go-api"
       },
       "configurations": {},

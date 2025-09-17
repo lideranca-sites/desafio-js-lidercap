@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"time"
+	"libs/go-logger"
 )
 
 // Hello returns a greeting message
@@ -17,6 +18,25 @@ func GetCurrentTime() time.Time {
 }
 
 func main() {
-	fmt.Println(Hello("go-api"))
-	fmt.Printf("Current time: %s\n", GetCurrentTime().Format(time.RFC3339))
+	// Initialize logger
+	logger := libsgo.NewLogger("go-api")
+
+	// Log application startup
+	logger.Info("Starting Go API application")
+	logger.Debug("Application initialized successfully")
+
+	// Use existing functions
+	message := Hello("go-api")
+	currentTime := GetCurrentTime()
+
+	// Log the results
+	logger.Info(fmt.Sprintf("Greeting: %s", message))
+	logger.Info(fmt.Sprintf("Current time: %s", currentTime.Format(time.RFC3339)))
+
+	// Display results
+	fmt.Println(message)
+	fmt.Printf("Current time: %s\n", currentTime.Format(time.RFC3339))
+
+	// Log application shutdown
+	logger.Info("Go API application completed successfully")
 }

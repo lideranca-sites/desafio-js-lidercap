@@ -4,6 +4,9 @@
   "include": [],
   "references": [
     {
+      "path": "../../libs/node-logger"
+    },
+    {
       "path": "./tsconfig.app.json"
     },
     {
