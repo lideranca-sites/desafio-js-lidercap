@@ -1,0 +1,79 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:base",
+    "group:allNonMajor",
+    "group:monorepos"
+  ],
+  "packageRules": [
+    {
+      "matchPackagePatterns": ["^@nx/"],
+      "groupName": "Nx packages"
+    },
+    {
+      "matchPackagePatterns": ["^@nestjs/"],
+      "groupName": "NestJS packages"
+    },
+    {
+      "matchPackagePatterns": ["^@types/"],
+      "groupName": "TypeScript types"
+    },
+    {
+      "matchPackagePatterns": ["^eslint"],
+      "groupName": "ESLint packages"
+    },
+    {
+      "matchPackagePatterns": ["^prettier"],
+      "groupName": "Prettier packages"
+    },
+    {
+      "matchPackagePatterns": ["^jest"],
+      "groupName": "Jest packages"
+    },
+    {
+      "matchPackagePatterns": ["^webpack"],
+      "groupName": "Webpack packages"
+    },
+    {
+      "matchPackagePatterns": ["^@babel/"],
+      "groupName": "Babel packages"
+    },
+    {
+      "matchPackagePatterns": ["^@swc/"],
+      "groupName": "SWC packages"
+    }
+  ],
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "schedule": ["before 6am on monday"],
+  "timezone": "America/Sao_Paulo",
+  "labels": ["dependencies", "renovate"],
+  "assignees": ["lideranca-sites"],
+  "reviewers": ["lideranca-sites"],
+  "commitMessagePrefix": "chore:",
+  "commitMessageAction": "update",
+  "commitMessageTopic": "{{depName}}",
+  "commitMessageExtra": "to {{newVersion}}",
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "deps",
+  "vulnerabilityAlerts": {
+    "labels": ["security", "dependencies"],
+    "assignees": ["lideranca-sites"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  },
+  "rangeStrategy": "bump",
+  "bumpVersion": "patch",
+  "separateMajorMinor": true,
+  "separateMinorPatch": true,
+  "separateMultipleMajor": true,
+  "ignoreDeps": [],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**"
+  ]
+}

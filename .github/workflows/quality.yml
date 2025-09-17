@@ -1,0 +1,197 @@
+name: Code Quality
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  code-quality:
+    name: "Code Quality Check"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install PNPM
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: "pnpm"
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type Check
+        run: pnpm dlx nx run-many -t typecheck
+
+      - name: Lint Check
+        run: pnpm dlx nx run-many -t lint
+
+      - name: Format Check
+        run: |
+          echo "Verificando formatação do código..."
+          if ! pnpm dlx prettier --check "apps/**/*.{ts,js,json}" "libs/**/*.{ts,js,json}"; then
+            echo "❌ Código não está formatado corretamente"
+            echo "Execute: pnpm format para corrigir"
+            exit 1
+          else
+            echo "✅ Código está formatado corretamente"
+          fi
+
+      - name: Test Coverage
+        run: pnpm dlx nx run-many -t test --coverage
+
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v3
+        with:
+          file: ./coverage/lcov.info
+          flags: unittests
+          name: codecov-umbrella
+          fail_ci_if_error: false
+
+  complexity-check:
+    name: "Complexity Check"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install PNPM
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: "pnpm"
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Complexity Tools
+        run: |
+          npm install -g complexity-report
+          npm install -g plato
+
+      - name: Analyze Complexity
+        run: |
+          echo "Analisando complexidade do código..."
+          find apps libs -name "*.ts" -o -name "*.js" | grep -v node_modules | xargs cr --format json > complexity-report.json
+          
+          # Check for high complexity files
+          if jq -e '.reports[] | select(.maintainability < 50)' complexity-report.json > /dev/null; then
+            echo "⚠️ Arquivos com baixa manutenibilidade encontrados:"
+            jq -r '.reports[] | select(.maintainability < 50) | "\(.path): \(.maintainability)"' complexity-report.json
+          else
+            echo "✅ Todos os arquivos têm boa manutenibilidade"
+          fi
+
+  bundle-size:
+    name: "Bundle Size Check"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install PNPM
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: "pnpm"
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Projects
+        run: pnpm dlx nx run-many -t build
+
+      - name: Check Bundle Sizes
+        run: |
+          echo "Verificando tamanhos dos bundles..."
+          
+          # Check Node.js API bundle size
+          if [ -f "dist/apps/node-api/main.js" ]; then
+            size=$(du -h dist/apps/node-api/main.js | cut -f1)
+            echo "Node.js API bundle size: $size"
+            
+            # Check if bundle is too large (>1MB)
+            size_bytes=$(du -b dist/apps/node-api/main.js | cut -f1)
+            if [ $size_bytes -gt 1048576 ]; then
+              echo "⚠️ Bundle do Node.js API é muito grande ($size)"
+            else
+              echo "✅ Bundle do Node.js API está em tamanho adequado"
+            fi
+          fi
+          
+          # Check Go API binary size
+          if [ -f "dist/apps/go-api/go-api" ]; then
+            size=$(du -h dist/apps/go-api/go-api | cut -f1)
+            echo "Go API binary size: $size"
+          fi
+
+  performance-test:
+    name: "Performance Test"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install PNPM
+        uses: pnpm/action-setup@v4
+        with:
+          version: 8
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: "pnpm"
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Projects
+        run: pnpm dlx nx run-many -t build
+
+      - name: Start Node.js API
+        run: |
+          pnpm dlx nx serve node-api &
+          sleep 10
+
+      - name: Performance Test
+        run: |
+          # Simple performance test using curl
+          echo "Testando performance da API..."
+          
+          # Test response time
+          response_time=$(curl -o /dev/null -s -w '%{time_total}' http://localhost:3000/api || echo "0")
+          echo "Response time: ${response_time}s"
+          
+          # Test if API is responding
+          if curl -f http://localhost:3000/api > /dev/null 2>&1; then
+            echo "✅ API está respondendo corretamente"
+          else
+            echo "❌ API não está respondendo"
+            exit 1
+          fi

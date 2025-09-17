@@ -1,0 +1,195 @@
+name: PR Checks
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+env:
+  JIRA_PROJECTS: "ARQ"
+
+jobs:
+  lint-pr:
+    name: "Validar título do PR"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check PR title
+        run: |
+          conventional_commits_prefixes="feat|fix|hotfix|chore|docs|style|refactor|perf|test|ci"
+          title="${{ github.event.pull_request.title }}"
+          regex="^($conventional_commits_prefixes)\/($JIRA_PROJECTS)-[0-9]+.*$"
+
+          if [[ ! "$title" =~ $regex ]]; then
+            echo "error: Título de PR inválido. Por favor, use um título com prefixos de commit convencionais e padrão personalizável."
+            echo "Exemplo: feat/ARQ-10: implementação de nova funcionalidade"
+            exit 1
+          fi
+
+      - name: Create Comment on PR - Invalid Title
+        if: failure()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const body = `
+            ## ❌ Título do PR Inválido
+
+            O título do PR deve seguir o seguinte padrão:
+
+            - **Prefixos Conventional Commits suportados**: feat, fix, hotfix, chore, docs, style, refactor, perf, test, ci
+            - O título deve começar com um desses prefixos seguido por uma barra (/)
+            - Após o prefixo, inclua o identificador do projeto (Ex: ARQ) seguido por um traço e um número
+            - Opcionalmente, adicione uma descrição após dois pontos (:)
+
+            ### Exemplos válidos:
+            - \`feat/ARQ-10\`
+            - \`feat/ARQ-10: implementação de nova funcionalidade\`
+            - \`fix/ARQ-15: correção de bug crítico\`
+            - \`docs/ARQ-20: atualização da documentação\`
+
+            Por favor, corrija o título do seu PR de acordo com esse padrão.
+            `;
+
+            github.rest.issues.createComment({
+              issue_number: context.payload.pull_request.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            })
+
+      - name: Check Branch Rules
+        run: |
+          base_branch="${{ github.event.pull_request.base.ref }}"
+          head_branch="${{ github.event.pull_request.head.ref }}"
+          
+          if [[ "$base_branch" == "master" || "$base_branch" == "main" ]]; then
+            if [[ "$head_branch" != develop* && "$head_branch" != hotfix/* ]]; then
+              echo "error: PRs para as branches master/main devem ser abertos a partir da branch develop ou hotfix/*"
+              exit 1
+            fi
+          fi
+
+      - name: Create Comment on PR - Invalid Branch
+        if: failure()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const body = `
+            ## ❌ Branch Inválida
+
+            PRs para as branches \`master\` e \`main\` devem ser abertos a partir da branch \`develop\` ou \`hotfix/*\`.
+
+            **Branch atual**: \`${{ github.event.pull_request.head.ref }}\`
+            **Branch de destino**: \`${{ github.event.pull_request.base.ref }}\`
+
+            Por favor, crie o PR a partir da branch correta.
+            `;
+
+            github.rest.issues.createComment({
+              issue_number: context.payload.pull_request.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            })
+
+            github.rest.issues.update({
+              issue_number: context.payload.pull_request.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'closed'
+            })
+
+  pr-description-check:
+    name: "Validar descrição do PR"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check PR Description
+        run: |
+          description="${{ github.event.pull_request.body }}"
+          
+          # Check if description contains required sections
+          if [[ -z "$description" ]]; then
+            echo "error: Descrição do PR é obrigatória"
+            exit 1
+          fi
+          
+          # Check for required sections (basic check)
+          if [[ ! "$description" =~ "## Descrição" ]]; then
+            echo "error: Descrição do PR deve conter seção '## Descrição'"
+            exit 1
+          fi
+
+      - name: Create Comment on PR - Missing Description
+        if: failure()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const body = `
+            ## ❌ Descrição do PR Incompleta
+
+            A descrição do PR deve conter pelo menos:
+
+            - **## Descrição (O que foi feito?)**
+            - **## Que tipo de PR é este?** (com checkbox marcado)
+            - **## Checklist** (com itens marcados)
+
+            Por favor, complete a descrição do PR seguindo o template padrão.
+            `;
+
+            github.rest.issues.createComment({
+              issue_number: context.payload.pull_request.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            })
+
+  pr-size-check:
+    name: "Verificar tamanho do PR"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check PR Size
+        run: |
+          additions="${{ github.event.pull_request.additions }}"
+          deletions="${{ github.event.pull_request.deletions }}"
+          total_changes=$((additions + deletions))
+          
+          echo "Additions: $additions"
+          echo "Deletions: $deletions"
+          echo "Total changes: $total_changes"
+          
+          # Warning for large PRs (>1000 changes)
+          if [[ $total_changes -gt 1000 ]]; then
+            echo "warning: PR muito grande ($total_changes mudanças). Considere dividir em PRs menores."
+          fi
+
+      - name: Create Comment on PR - Large PR
+        if: env.total_changes > 1000
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const body = `
+            ## ⚠️ PR Muito Grande
+
+            Este PR contém **${{ github.event.pull_request.additions + github.event.pull_request.deletions }}** mudanças.
+
+            Para facilitar a revisão, considere dividir este PR em PRs menores e mais focados.
+
+            **Sugestões:**
+            - Divida por funcionalidade
+            - Separe refatorações de novas features
+            - Considere usar commits atômicos
+            `;
+
+            github.rest.issues.createComment({
+              issue_number: context.payload.pull_request.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body
+            })
