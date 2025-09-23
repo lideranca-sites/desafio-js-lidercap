@@ -7,6 +7,9 @@ package-lock.json
 yarn.lock
 .pnpm-debug.log*
 
+.cache/
+.temp
+.cache
 # Logs
 logs
 *.log
@@ -20,7 +23,6 @@ Thumbs.db
 
 # Env files
 .env
-.env.*
 
 # Build output
 dist/
@@ -42,3 +44,4 @@ temp/
 *.bak
 *.orig
 *.rej
+/src/generated/prisma
