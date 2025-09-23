@@ -55,7 +55,7 @@
   - `GET /api/users`: Lista todos os usuários.
   - `GET /api/users/:id`: Busca um usuário por ID.
   - `POST /api/users`: Cria um novo usuário (ex.: `{"name": "John Doe", "email": "john@example.com", "password": "password123"}`).
-  - `PATCH /api/users/:id`: Atualiza um usuário (ex.: `{"name": "Updated John"}`).
+  - `PUT /api/users/:id`: Atualiza um usuário (ex.: `{"name": "Updated John"}`).
   - `DELETE /api/users/:id`: Soft delete de um usuário (marca com `deletedAt`).
 
 ## Banco de Dados
