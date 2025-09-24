@@ -1,44 +1,67 @@
-# Desafio de Arquitetura de Código
+# Desafio JS Lidercap
 
-Este repositório contém um desafio prático focado em arquitetura de código para aplicações. O objetivo é propor, implementar e documentar uma solução para um problema de organização e estruturação de projetos de software.
+## Como Rodar
 
-## Objetivo
+1. Clone o repositório:
+   ```terminal
+   git clone https://github.com/<seu-usuario>/desafio-js-lidercap.git
+   cd desafio-js-lidercap
+   ```
+2. Instale as dependências:
+   ```terminal
+   npm install
+   ```
+3. Configure as variáveis de ambiente no arquivo `.env`:
+   ```
+   PORT=3000
+   DATABASE_URL="file:./dev.db"
+   JWT_SECRET="XXXXXX"
+   ```
+4. Inicialize o banco de dados com Prisma:
+   ```terminal
+   npx prisma migrate dev --name init
+   ```
+5. Compile o TypeScript:
+   ```terminal
+   npm run build
+   ```
+6. Execute a aplicação:
+   ```terminal
+   npm start
+   ```
+7. Para desenvolvimento com recarregamento automático:
+   ```terminal
+   npm run dev
+   ```
+8. Execute os testes:
+   ```terminal
+   npm test
+   ```
 
-Desenvolver uma aplicação que demonstre boas práticas de arquitetura de código, separação de responsabilidades, modularização e escalabilidade. O desafio pode envolver a criação de APIs, microsserviços, monólitos bem estruturados ou qualquer abordagem arquitetural relevante.
+## Estrutura do Projeto
 
-## Requisitos
+- `prisma/`: Schema do Prisma com modelo `User`.
+- `src/modules/auth/`: Endpoints de autenticação (`/login`, `/register`).
+- `src/modules/users/`: CRUD de usuários.
+- `src/middleware/`: Middlewares para validação (Zod) e autenticação (JWT).
+- `src/tests/`: Testes unitários para `AuthService` e `UserService`.
 
-- Estruturar o projeto de forma clara e organizada.
-- Utilizar princípios SOLID e boas práticas de desenvolvimento.
-- Documentar as decisões arquiteturais tomadas.
-- Implementar testes automatizados (quando aplicável).
-- Fornecer instruções para execução e testes do projeto.
+## Endpoints
 
-## Como começar
+- **Autenticação**:
+  - `POST /api/login`: Autentica um usuário (ex.: `{"email": "john@example.com", "password": "password123"}`).
+  - `POST /api/register`: Registra um novo usuário (ex.: `{"name": "John Doe", "email": "john@example.com", "password": "password123"}`).
+- **Usuários** (requer autenticação):
+  - `GET /api/users`: Lista todos os usuários.
+  - `GET /api/users/:id`: Busca um usuário por ID.
+  - `POST /api/users`: Cria um novo usuário (ex.: `{"name": "John Doe", "email": "john@example.com", "password": "password123"}`).
+  - `PUT /api/users/:id`: Atualiza um usuário (ex.: `{"name": "Updated John"}`).
+  - `DELETE /api/users/:id`: Soft delete de um usuário (marca com `deletedAt`).
 
-1. Faça um fork deste repositório.
-2. Implemente sua solução na pasta apropriada.
-3. Documente suas decisões no arquivo `ARQUITETURA.md` (opcional).
-4. Envie um pull request com sua solução.
+## Banco de Dados
 
-## Sugestões
-
-- Utilize frameworks e bibliotecas de sua preferência.
-- Foque na clareza e manutenibilidade do código.
-- Explique as escolhas feitas na documentação.
-
-## Como rodar
-
-```bash
-# Instale as dependências
-npm install
-
-# Execute a aplicação
-npm start
-```
-
-Adapte os comandos conforme a stack utilizada.
-
----
-
-Qualquer dúvida, abra uma issue!
+- Usa **Prisma** com **SQLite** (definido em `prisma/schema.prisma`).
+- Para visualizar o banco:
+  ```terminal
+  npx prisma studio
+  ```
