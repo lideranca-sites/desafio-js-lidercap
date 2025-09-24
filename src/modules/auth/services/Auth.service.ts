@@ -9,7 +9,7 @@ export class AuthService {
     constructor(private prisma: PrismaClient) { }
 
     async login({ email, password }: LoginInput): Promise<AuthResponse> {
-        const user = await this.prisma.user.findUnique({ where: { email } });
+        const user = await this.prisma.user.findUnique({ where: { email, deletedAt: null  } });
         if (!user) {
             throw new Error('Email ou senha inválidos');
         }
