@@ -10,7 +10,7 @@ export class UserController {
             const users = await this.userService.getAllUsers();
             return res.status(200).json(users);
         } catch (error) {
-            return res.status(500).json({ error: 'Internal server error' });
+            return res.status(500).json({ error: 'Erro interno do servidor' });
         }
     }
 
@@ -25,7 +25,7 @@ export class UserController {
 
             return res.status(200).json(user);
         } catch (error) {
-            return res.status(500).json({ error: 'Internal server error' });
+            return res.status(500).json({ error: 'Erro interno do servidor' });
         }
     }
 
@@ -35,7 +35,7 @@ export class UserController {
             const user = await this.userService.createUser(name, email, password);
             return res.status(201).json(user);
         } catch (error) {
-            return res.status(400).json(error instanceof Error ? { error: error.message } : { error: 'Internal server error' });
+            return res.status(400).json(error instanceof Error ? { error: error.message } : { error: 'Erro interno do servidor' });
         }
     }
 
@@ -46,7 +46,7 @@ export class UserController {
             const user = await this.userService.updateUser(id, name, email, password);
             return res.status(200).json(user);
         } catch (error) {
-            return res.status(400).json(error instanceof Error ? { error: error.message } : { error: 'Internal server error' });
+            return res.status(400).json(error instanceof Error ? { error: error.message } : { error: 'Erro interno do servidor' });
         }
     }
 
@@ -56,7 +56,7 @@ export class UserController {
             await this.userService.deleteUser(id);
             return res.status(204).send();
         } catch (error) {
-            return res.status(400).json(error instanceof Error ? { error: error.message } : { error: 'Internal server error' });
+            return res.status(400).json(error instanceof Error ? { error: error.message } : { error: 'Erro interno do servidor' });
         }
     }
 }
