@@ -1,5 +1,6 @@
 import { User } from '@prisma/client';
 import { UserRepository } from '../repositories/User.repository';
+import bcrypt from 'bcryptjs';
 
 export class UserService {
     constructor(private userRepository: UserRepository) {}
@@ -17,8 +18,11 @@ export class UserService {
         if (existingUser) {
             throw new Error('Email já está em uso');
         }
-        return this.userRepository.create(name, email, password);
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        return this.userRepository.create(name, email, hashedPassword);
     }
+
 
     async updateUser(id: string, name?: string, email?: string, password?: string): Promise<Omit<User, 'password' | 'deletedAt'>> {
         const user = await this.userRepository.findById(id);
